@@ -1,0 +1,15 @@
+# Go
+bin/
+*.exe
+*.test
+*.out
+
+# IDE
+.idea/
+.vscode/
+
+# Redis data volumes (just in case local mounts used)
+**/data/
+**/nodes.conf
+**/appendonly.aof
+**/dump.rdb

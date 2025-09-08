@@ -1,0 +1,34 @@
+version: '3.9'
+services:
+  redis-master:
+    image: redis:8.0-M03
+    command: ["redis-server", "--port", "6379", "--appendonly", "yes"]
+    ports: ["6380:6379"]
+  redis-replica-1:
+    image: redis:8.0-M03
+    command: ["redis-server", "--port", "6379", "--replicaof", "redis-master", "6379"]
+  redis-replica-2:
+    image: redis:8.0-M03
+    command: ["redis-server", "--port", "6379", "--replicaof", "redis-master", "6379"]
+
+  sentinel-1:
+    image: redis:8.0-M03
+    depends_on: [redis-master]
+    command: ["redis-sentinel", "/etc/sentinel.conf"]
+    volumes:
+      - ./sentinel.conf:/etc/sentinel.conf
+    ports: ["26379:26379"]
+  sentinel-2:
+    image: redis:8.0-M03
+    depends_on: [redis-master]
+    command: ["redis-sentinel", "/etc/sentinel.conf"]
+    volumes:
+      - ./sentinel.conf:/etc/sentinel.conf
+    ports: ["26380:26379"]
+  sentinel-3:
+    image: redis:8.0-M03
+    depends_on: [redis-master]
+    command: ["redis-sentinel", "/etc/sentinel.conf"]
+    volumes:
+      - ./sentinel.conf:/etc/sentinel.conf
+    ports: ["26381:26379"]

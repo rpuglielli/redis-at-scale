@@ -1,0 +1,11 @@
+version: "3.9"
+services:
+  redis:
+    image: redis:8.0-M03
+    command: ["redis-server", "--appendonly", "yes", "--save", "", "--requirepass", "pass123"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+volumes:
+  redis_data:

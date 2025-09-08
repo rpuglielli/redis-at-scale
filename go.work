@@ -1,0 +1,7 @@
+go 1.25
+
+use (
+	./part1-basics
+	./part2-ha-sharding
+	./part3-operations
+)
